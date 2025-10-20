@@ -7,13 +7,22 @@ import os
 from typing import Optional, Dict
 
 
+import os
+from typing import Optional
+
 def get_job_id() -> Optional[int]:
     """ Gets the job id.
 
     Returns:
         job_id: The job id if running in slurm else `None`
     """
-    return _to_int(os.getenv("SLURM_JOB_ID"))
+    job_id_str = os.environ.get('SLURM_JOB_ID')
+    if job_id_str is not None:
+        try:
+            return int(job_id_str)
+        except ValueError:
+            return None
+    return None
 
 
 def get_job_name() -> Optional[str]:
