@@ -51,7 +51,7 @@ def get_job_nodelist() -> Optional[str]:
     return os.getenv("SLURM_JOB_NODELIST")
 
 
-def get_submit_host() -> Optional[str]:
+def get_submit_host() ->Optional[str]:
     """ Gets the name of the submission host.
 
     Returns:
