@@ -16,7 +16,7 @@ def get_job_id() -> Optional[int]:
     return _to_int(os.getenv("SLURM_JOB_ID"))
 
 
-def get_job_name() -> Optional[str]:
+def get_job_name() ->Optional[str]:
     """ Gets the job name.
 
     Returns:
