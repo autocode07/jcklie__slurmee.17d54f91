@@ -95,8 +95,15 @@ def get_nodeid() -> Optional[int]:
     Returns:
         nodeid: The node id if running in slurm else `None`.
     """
-
-    return _to_int(os.getenv("SLURM_NODEID"))
+    import os
+    
+    slurm_nodeid = os.environ.get('SLURM_NODEID')
+    if slurm_nodeid is not None:
+        try:
+            return int(slurm_nodeid)
+        except ValueError:
+            return None
+    return None
 
 
 def get_job_array_info() -> Optional[Dict[str, int]]:
