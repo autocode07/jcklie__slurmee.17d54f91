@@ -116,9 +116,6 @@ def get_job_array_info() -> Optional[Dict[str, int]]:
         "task_min": "SLURM_ARRAY_TASK_MIN",
     }
 
-    if os.getenv(d["array_job_id"]) is None:
-        return None
-
     return {k: _to_int(os.getenv(env_var)) for k, env_var in d.items()}
 
 
