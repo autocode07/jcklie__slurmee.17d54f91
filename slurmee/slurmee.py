@@ -123,4 +123,7 @@ def get_job_array_info() -> Optional[Dict[str, int]]:
 
 
 def _to_int(s: Optional[str]) -> Optional[int]:
-    return int(s) if s else None
+    """TODO: Implement this function"""
+    if s is None:
+        return None
+    return int(s)
