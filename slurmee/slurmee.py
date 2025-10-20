@@ -84,7 +84,15 @@ def get_ntasks() -> Optional[int]:
     Returns:
         ntasks: The number of tasks per node if running in slurm else `None`.
     """
-    return _to_int(os.getenv("SLURM_NTASKS"))
+    import os
+    
+    ntasks_str = os.environ.get('SLURM_NTASKS_PER_NODE')
+    if ntasks_str is not None:
+        try:
+            return int(ntasks_str)
+        except ValueError:
+            return None
+    return None
 
 
 def get_nodeid() -> Optional[int]:
